@@ -1,0 +1,27 @@
+:host {
+  display: block;
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: 50px;
+}
+
+.appBar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 20px;}
+
+.appBar2 {
+  display: flex;
+  align-items: center;
+  width: 40%;
+}
+
+img {
+  height: 100%;
+}
+

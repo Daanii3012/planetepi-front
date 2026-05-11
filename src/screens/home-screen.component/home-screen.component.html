@@ -1,0 +1,32 @@
+<app-bar [backgroundColor]="whiteAppBarColor" [height]="'80px'">
+  <img src="img/imgi_1_logo-1640263373.png" alt="PlanetEPI Logo" left>
+  <div class="auth-buttons" right>
+    <button class="btn-login">Login</button>
+    <button class="btn-signup">Sign Up</button>
+  </div>
+</app-bar>
+
+<app-bar [backgroundColor]="orangeAppBarColor">
+  @for (button of leftButtons; track button.id) {
+    <button left mat-raised-button [class]="button.cssClass">
+      @if (button.iconClass) {
+        <i [class]="button.iconClass"></i>
+      }
+      @if (button.label) {
+        <span>{{ button.label }}</span>
+      }
+    </button>
+  }
+
+  @for (button of rightButtons; track button.id) {
+    <button right mat-raised-button [class]="button.cssClass">
+      @if (button.iconClass) {
+        <i [class]="button.iconClass"></i>
+      }
+      @if (button.label) {
+        <span>{{ button.label }}</span>
+      }
+    </button>
+  }
+</app-bar>
+
