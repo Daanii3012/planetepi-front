@@ -1,12 +1,22 @@
 :host {
   display: block;
+  font-family: 'Rubik', sans-serif;
+}
+
+p {
+  font-family: 'Rubik', sans-serif;
+}
+
+span {
+  font-family: 'Rubik', sans-serif;
 }
 
 .auth-buttons {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 20px;
-  padding-left: 210px;
+  width: 100%;
 }
 
 .btn-login,
@@ -21,15 +31,29 @@
   white-space: nowrap;
 }
 
+@media (max-width: 700px) {
+  .auth-buttons {
+    justify-content: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-login,
+  .btn-signup {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+}
+
 .btn-login {
   border: 2px solid #f53500;
   background-color: transparent;
   color: #f53500;
-  transition: background-color 0.2s, color 0.2s;
+  transition: transform 0.2s ease;
 
   &:hover {
-    background-color: #f53500;
-    color: #ffffff;
+    transform: scale(1.08);
   }
 }
 
@@ -37,44 +61,21 @@
   border: none;
   background-color: #f53500;
   color: #ffffff;
-  transition: background-color 0.2s;
+  transition: transform 0.2s ease;
 
   &:hover {
-    background-color: #c92c00;
+    transform: scale(1.08);
   }
 }
 
-p {
-  font-family: 'Rubik', sans-serif;
-}
-span {
-  font-family: 'Rubik', sans-serif;
-}
-
-.container {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  justify-content: center;
-  height: 50px;
-}
-
-.appBar {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 50px;
-  background-color: #f53500;
-}
-
 .appBarButtons.mat-mdc-raised-button:hover {
-  background-color: rgba(0, 0, 0, 0.2);
-  --mdc-protected-button-container-color: rgba(245, 53, 0, 0.85);
+  transform: scale(1.06);
+  z-index: 1;
 }
 
 .appBarButtonsGray.mat-mdc-raised-button:hover {
-  background-color: rgba(0, 0, 0, 0.3);
-  --mdc-protected-button-container-color: rgba(91, 88, 85, 0.85);
+  transform: scale(1.06);
+  z-index: 1;
 }
 
 .appBar2 {
@@ -87,22 +88,12 @@ span {
   --mdc-protected-button-label-text-color: #ffffff;
   background-color: #f53500;
   color: white;
-  border-left: 1px solid white;
-  border-right: 1px solid white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
   height: 50px;
   min-width: 100px;
-}
-
-.appBarButtons:first-child {
-  border-left: none;
-}
-
-.appBarButtons:last-child {
-  border-right: none;
-}
-
-.appBarButtons2:first-child {
-  border-left: none;
+  padding: 0 14px;
+  transition: transform 0.2s ease;
 }
 
 .appBarButtons p {
@@ -137,6 +128,30 @@ span {
   --mdc-protected-button-container-color: #f53500;
 }
 
+.nav-home.mat-mdc-raised-button {
+  --mdc-protected-button-container-color: #f53500;
+}
+
+.nav-catalogo.mat-mdc-raised-button {
+  --mdc-protected-button-container-color: #e74b14;
+}
+
+.nav-nosotros.mat-mdc-raised-button {
+  --mdc-protected-button-container-color: #da4618;
+}
+
+.nav-outlet.mat-mdc-raised-button {
+  --mdc-protected-button-container-color: #cd411b;
+}
+
+.nav-blog.mat-mdc-raised-button {
+  --mdc-protected-button-container-color: #c03d1d;
+}
+
+.nav-contacto.mat-mdc-raised-button {
+  --mdc-protected-button-container-color: #f53500;
+}
+
 .appBarButtonsGray.mat-mdc-raised-button {
   display: flex;
   flex-direction: row;
@@ -154,4 +169,153 @@ span {
 .appBarButtonsGray span {
   margin: 0;
   white-space: nowrap;
+}
+
+.nav-personalizar.mat-mdc-raised-button {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 600px;
+  margin-top: 10px;
+  padding: 28px 30px;
+  box-sizing: border-box;
+  position: relative;
+  background-image: url('/img/seguridad_fondo.png');
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 16, 35, 0.92) 0%, rgba(8, 16, 35, 0.78) 45%, rgba(8, 16, 35, 0.4) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: min(760px, 90%);
+}
+
+.hero-kicker {
+  margin: 0 0 10px;
+  color: #f53500;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.hero-title {
+  margin: 0;
+  color: #ffffff;
+  font-family: 'Rubik', sans-serif;
+  font-size: clamp(42px, 7vw, 92px);
+  line-height: 0.95;
+  font-weight: 800;
+}
+
+.hero-title span {
+  color: #f53500;
+}
+
+.hero-description {
+  margin: 20px 0 0;
+  max-width: 700px;
+  color: #bcc2cc;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.hero-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-btn {
+  height: 56px;
+  min-width: 250px;
+  padding: 0 28px;
+  border-radius: 6px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.hero-btn-primary {
+  border: none;
+  color: #ffffff;
+  background-color: #f53500;
+}
+
+.hero-btn-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  background-color: rgba(6, 11, 25, 0.35);
+}
+
+@media (max-width: 900px) {
+  .container {
+    height: auto;
+    min-height: 400px;
+    padding: 24px;
+    background-position: center;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-description {
+    font-size: 20px;
+  }
+
+  .hero-btn {
+    min-width: 210px;
+    height: 50px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    min-height: 420px;
+    padding: 20px;
+  }
+
+  .hero-kicker {
+    font-size: 12px;
+  }
+
+  .hero-description {
+    margin-top: 14px;
+    font-size: 18px;
+  }
+
+  .hero-actions {
+    margin-top: 18px;
+    gap: 10px;
+  }
+
+  .hero-btn {
+    width: 100%;
+    min-width: 0;
+  }
 }
